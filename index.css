@@ -1,0 +1,444 @@
+/* ==========================================================================
+   1. VARIABLES & THEMES
+   ========================================================================== */
+:root {
+  --background-color: #ffffff;
+  --text-color: #333333;
+  --header-bg: #ffffff;
+  --header-border: #e2e8f0;
+  --link-color: rgb(59, 59, 59);
+  --link-hover-border: black;
+  --icon-color: rgb(59, 59, 59);
+}
+
+body.dark {
+  --background-color: #121212;
+  --text-color: #f5f5f5;
+  --header-bg: #121212;
+  --header-border: #222222;
+  --link-color: #f5f5f5;
+  --link-hover-border: #ffffff;
+  --icon-color: #ffffff;
+}
+
+/* ==========================================================================
+   2. RESET & BASE STYLES
+   ========================================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  /* استفاده از clip به جای hidden برای جلوگیری از تداخل با position: sticky */
+  overflow-x: clip; 
+  background-color: var(--background-color);
+  color: var(--text-color);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+p,
+a,
+span {
+  overflow-wrap: break-word;
+}
+
+/* ==========================================================================
+   3. HEADER & NAVIGATION (Desktop First Style)
+   ========================================================================== */
+header {
+  width: 100%;
+  position: sticky;
+  top: 0;
+  z-index: 9999;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 20px;
+  padding: 15px 30px;
+  background-color: var(--header-bg);
+  border-bottom: 1px solid var(--header-border);
+  box-sizing: border-box;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.container1 {
+  grid-column: 1;
+  justify-self: start;
+  min-width: 0; 
+}
+
+.main-h1 {
+  grid-column: 2;
+  text-align: center;
+  font-weight: bold;
+  color: var(--text-color);
+}
+
+.nav-icons {
+  grid-column: 3;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  color: var(--icon-color);
+  cursor: pointer;
+}
+
+.nav-icons svg {
+  color: var(--icon-color);
+  stroke: currentColor;
+  transition: color 0.4s ease, stroke 0.4s ease;
+}
+
+.unorded-list {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 2vw, 30px); 
+}
+
+.link1 {
+  text-decoration: none;
+  color: var(--link-color);
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.3s ease, color 0.3s ease;
+}
+
+.link1:hover {
+  border-bottom-color: var(--link-hover-border);
+}
+
+/* ==========================================================================
+   4. THEME TOGGLE BUTTON
+   ========================================================================== */
+.theme-btn {
+  width: 32px;
+  height: 32px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--icon-color);
+  cursor: pointer;
+  border-radius: 50%;
+  transition: color 0.4s ease, background-color 0.3s ease;
+}
+
+.theme-btn:hover {
+  background-color: rgba(128, 128, 128, 0.1);
+}
+
+.theme-btn:focus {
+  outline: none;
+}
+
+.theme-btn:focus-visible {
+  outline: 2px solid var(--icon-color);
+  outline-offset: 2px;
+}
+
+.theme-btn svg {
+  position: absolute;
+  width: auto;
+  height: 22px;
+  top: 5px;
+  left: 5px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease;
+}
+
+.theme-btn .sun-icon {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+.theme-btn .moon-icon {
+  opacity: 0;
+  transform: rotate(-180deg) scale(0.3);
+}
+
+body.dark .theme-btn .sun-icon {
+  opacity: 0;
+  transform: rotate(180deg) scale(0.3);
+}
+
+body.dark .theme-btn .moon-icon {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+/* ==========================================================================
+   5. HERO SECTION
+   ========================================================================== */
+.box {
+  width: 100%;
+  height: calc(100svh - 80px);
+  position: relative;
+  overflow: hidden;
+}
+
+.box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 12px 18px;
+  border: none;
+  border-radius: 6px;
+  background-color: rgba(255, 255, 255, 0.6);
+  color: black;
+  font-size: 20px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.nav:hover {
+  background-color: rgba(255, 255, 255, 0.9);
+}
+
+body.dark .nav {
+  background-color: rgba(255, 255, 255, 0.5);
+  color: black;
+}
+
+body.dark .nav:hover {
+  background-color: rgba(255, 255, 255, 0.85);
+}
+
+.prev {
+  left: 25px;
+}
+
+.next {
+  right: 25px;
+}
+
+/* ==========================================================================
+   6. MAIN PRODUCT SECTION
+   ========================================================================== */
+.theme {
+  margin-top: 30px;
+  margin-left: 30px;
+  color: var(--text-color);
+}
+
+.container2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+  padding: 40px 20px;
+}
+
+.cards {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+  padding: 10px;
+  border: 2px solid white;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+body.dark .cards {
+  border-color: #f0ecec;
+}
+
+.cards:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+}
+
+.dress {
+  width: 100%;
+  height: auto; 
+  aspect-ratio: 3/4; 
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 15px;
+  transition: transform 0.3s ease;
+}
+
+.cards:hover .dress {
+  transform: scale(1.03);
+}
+
+.p {
+  margin: 5px 0 15px;
+  padding: 0 10px;
+  line-height: 1.6;
+}
+
+.p1 {
+  font-size: 1em;
+  text-decoration: line-through;
+  color: #555454;
+}
+
+/* ==========================================================================
+   7. BOTTOM PROMOTION PICTURE
+   ========================================================================== */
+.picture {
+  width: 100%;
+  height: 100svh;
+  position: relative;
+  overflow: hidden;
+}
+
+.rotate {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.link3 {
+  position: absolute;
+  left: 50%;
+  bottom: 8%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 90%;
+  padding: 20px;
+  border: 2px solid black;
+  border-radius: 20px;
+  background-color: white;
+  color: black;
+  text-align: center;
+  text-decoration: none;
+  font-size: clamp(18px, 4vw, 30px);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.link3:hover {
+  background-color: black;
+  color: white;
+}
+
+body.dark .link3 {
+  border-color: white;
+  background-color: black;
+  color: white;
+}
+
+body.dark .link3:hover {
+  background-color: white;
+  color: black;
+}
+
+/* ==========================================================================
+   8. MEDIA QUERIES (RESPONSIVE DESIGN)
+   ========================================================================== */
+
+/* لپ‌تاپ‌های کوچک و تبلت‌های افقی (زیر 1024 پیکسل) */
+@media (max-width: 1024px) {
+  .container2 {
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 20px;
+  }
+  
+  .box {
+    height: 70svh;
+  }
+}
+
+/* موبایل‌های بزرگ و تبلت‌های عمودی (زیر 768 پیکسل) */
+@media (max-width: 768px) {
+  header {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px 16px;
+  }
+
+  .container1,
+  .main-h1,
+  .nav-icons {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .unorded-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 14px;
+  }
+
+  .link1 {
+    font-size: 14px;
+  }
+
+  .main-h1 {
+    order: -1;
+    font-size: 24px;
+  }
+
+  .container2 {
+    grid-template-columns: 1fr;
+    max-width: 350px;
+    margin: 0 auto;
+    gap: 12px;
+    padding: 20px 12px;
+  }
+
+  .cards {
+    padding: 10px;
+    border-radius: 12px;
+  }
+
+  .dress {
+    height: auto;
+    aspect-ratio: 3 / 4; 
+  }
+
+  .theme {
+    margin-left: 15px;
+    font-size: 22px;
+  }
+
+  .box {
+    height: 50svh; 
+  }
+
+  .picture {
+    height: 60svh;
+  }
+
+  .link3 {
+    font-size: 18px;
+    padding: 15px 25px;
+  }
+}
+
